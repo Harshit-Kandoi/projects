@@ -1,11 +1,14 @@
 # Python
 
-| Project | What it is |
-|---|---|
-| [Budget tracker](budget-tracker) | Command-line expense tracker (no UI yet) |
-| [Password generator](password-generator) | Random password builder |
-| [Caesar cipher](caesar-cipher) | Encode and decode text |
-| [Hangman](hangman) | Word guessing game |
-| [Rock paper scissors](rock-paper-scissors) | Play against the computer |
-| [Tip calculator](tip-calculator) | Split a bill and tip |
-| [Treasure island](treasure-island) | Text adventure |
+| Project | What it is | Built with |
+|---|---|---|
+| [Budget tracker](budget-tracker) | Command-line expense tracker | Python, CSV |
+| [Password generator](password-generator) | Random passwords | Python |
+| [Caesar cipher](caesar-cipher) | Encode and decode text | Python |
+| [Hangman](hangman) | Word guessing game | Python |
+| [Rock paper scissors](rock-paper-scissors) | Play the computer | Python |
+| [Tip calculator](tip-calculator) | Split a bill | Python |
+| [Treasure island](treasure-island) | Text adventure | Python |
+
+---
+[← All projects](../README.md)

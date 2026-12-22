@@ -1,9 +1,20 @@
-# Data science internship, Upflairs (Jun to Jul 2024)
+# Data science internship, Upflairs
 
-- `day*.py`, `day*.ipynb`: Python fundamentals
-- NumPy, pandas, matplotlib and seaborn notebooks
-- `Linear_regr.ipynb`: linear regression
-- `ANN/`, `CNN/`, `RNN/`: neural network exercises
-- `email/`: spam classification
-- `insurance/`: insurance prediction with a small web app
-- `CLI based application/`: UDP message sender and receiver
+Work from June to July 2024, from Python basics to small neural networks.
+
+## Files
+
+| Path | What it holds |
+|---|---|
+| `day*.py, day*.ipynb` | Python fundamentals |
+| `Numpy, pandas, matplotlib, seaborn notebooks` | Data analysis and charts |
+| `Linear_regr.ipynb` | Linear regression |
+| `ANN/` | Loan approval |
+| `CNN/` | Image classification |
+| `RNN/` | Text classification |
+| `email/` | Spam classification |
+| `insurance/` | Insurance prediction with a Flask app |
+| `CLI based application/` | UDP message sender and receiver |
+
+---
+[← All projects](../../README.md)

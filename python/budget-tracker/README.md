@@ -1,27 +1,28 @@
-# Personal-budget-tracker
+# Budget tracker
 
-The goal of this project is create a Python app that lets you (as a user) track and categorize your monthly expenses and help you budget.
+A command-line expense tracker. It saves each expense to a CSV file and shows totals by category, what is left of the monthly budget and how much that allows per day.
 
-The app will let users type their expense category and amount directly into the terminal. It'll then save (append) that expense entry to a file. And finally, read the file to summarise the expense totals for that month.
+## Files
 
-It'll also tell the user how much they can spend for the rest of the month to stay in budget (which is a custom value decided by your app, e.g. ₹ 2000.
+| Path | What it holds |
+|---|---|
+| `Expense_tracker.py` | The program |
+| `expense.py` | `Expense` class |
+| `expenses.csv` | Saved entries |
 
-# 🎯 App Requirements
-1. Ask the user to add an expense (name, category, amount)
-2. Save expense entries to a .csv file.
-3. Read the file to summarise the expense totals for that month
-4. Show the user how much they can spend for the rest of the month (to stay in budget)
+## Run it
 
-# ✨ Bonus
-1. Show expenses by category
-2. Give the user a rough estimate of how much they have left to spend per day
+```bash
+git clone https://github.com/Harshit-Kandoi/projects.git
+cd "projects/python/budget-tracker"
+python Expense_tracker.py
+```
 
-# 💡 Recommended Project Structure
-The final project will consist of 2 files:
-1. expense.py: A class for creating and storing expense objects.
-2. expense_tracker.py: The main application logic.
+The budget is set in `Expense_tracker.py` (₹1000 by default).
 
-# ✅ Tasks
-1. Create the expense.py class.
-2. Create the expense_tracker.py file and write the main logic for the app.
-3. Run the app to test it.
+## Not built yet
+
+- A user interface.
+
+---
+[← All projects](../../README.md)

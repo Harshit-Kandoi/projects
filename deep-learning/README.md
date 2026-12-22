@@ -1,6 +1,9 @@
 # Deep learning
 
-| Project | What it is |
-|---|---|
-| [MNIST digits](mnist-digits) | Neural network for handwritten digits |
-| [Snake RL agent](snake-reinforcement-learning) | Deep Q-learning agent that plays Snake |
+| Project | What it is | Built with |
+|---|---|---|
+| [Handwritten digits](mnist-digits) | About 98% accuracy on MNIST | TensorFlow |
+| [Snake agent](snake-reinforcement-learning) | Learns to play Snake | PyTorch, Pygame |
+
+---
+[← All projects](../README.md)

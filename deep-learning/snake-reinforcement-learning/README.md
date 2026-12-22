@@ -1,68 +1,31 @@
-# **🐍 Reinforcement Learning-Based Snake Game AI Agent**
+# Snake with deep Q-learning
 
-## **📌 Introduction**
-This project implements an **AI agent** using **Reinforcement Learning (Deep Q-Learning - DQN)** to play the classic **Snake game**. The AI is trained through trial and error, gradually improving its performance.
+An agent that teaches itself to play Snake, written with PyTorch and Pygame.
 
-## **📂 Project Structure**
-```
-Reinforcement-Learning-Snake-Game/
-│── model/               # Contains trained models
-│── __pycache__/         # Compiled Python files
-│── agent.py             # AI agent implementation
-│── helper.py            # Utility functions for training and evaluation
-│── model.py             # Neural network model definition
-│── snake_human.py       # Human-controlled Snake game converted for the AI to play
-│── arial.ttf            # Font file for display
-│── requirements.txt     # Dependencies list
-│── README.md            # Project documentation
-│── .gitignore           # Ignored files in Git repository
-```
+## How it works
 
-## **🧠 AI Agent Implementation**
-The AI agent is developed using **Deep Q-Learning (DQN)**, where a neural network is trained to approximate Q-values and make optimal moves.
+- The game state is passed to a small linear network that chooses the next move.
+- Rewards and past moves are replayed to train it.
+- Scores are plotted as it learns.
 
-- **State Representation:** The agent observes the game grid, food position, and snake direction.
-- **Action Space:** The possible actions include turning left, right, or continuing straight.
-- **Reward System:**
-  - 🟢 **+10** for eating food.
-  - 🔴 **-10** for colliding with walls or itself.
-  - ⚪ **0** for moving without any significant event.
+## Files
 
-## **📊 Training Details**
-- **Training Episodes:** **350 games**
-- **Highest Score:** **75** (achieved at game 222)
-- **Observations:** The AI learned to navigate and survive effectively, but improvements plateaued beyond 222 games.
+| Path | What it holds |
+|---|---|
+| `agent.py` | Training loop |
+| `model.py` | Network and trainer |
+| `snake_human.py` | The game |
+| `helper.py` | Score plot |
+| `model/model.pth` | Saved weights |
 
-## **📌 Installation & Usage**
-### **🔹 Prerequisites**
-Make sure you have **Python** installed. Install dependencies using:
+## Run it
+
 ```bash
+git clone https://github.com/Harshit-Kandoi/projects.git
+cd "projects/deep-learning/snake-reinforcement-learning"
 pip install -r requirements.txt
-```
-
-### **🔹 Running the AI Agent**
-To run the AI-controlled Snake game:
-```bash
 python agent.py
 ```
 
-To play manually:
-```bash
-python snake_human.py
-```
-
-## **📈 Results**
-- 🏆 The AI successfully learned to play Snake and achieved a high score of **75**.
-- 📉 Performance plateaued after **game 224**.
-- 🤖 The AI adapted well to the environment but showed diminishing improvements over time.
-
-## **🔍 Future Improvements**
-- 🔧 Fine-tuning **hyperparameters** for better learning efficiency.
-- 🚀 Increasing **training duration** to enhance performance.
-- 📊 Experimenting with **different RL algorithms** like PPO or A3C.
-
-### **💡 Contributing**
-Feel free to **fork** this repository and contribute! 🎯
-
-### **📬 Contact**
-For any queries, reach out via **GitHub Issues**.
+---
+[← All projects](../../README.md)
