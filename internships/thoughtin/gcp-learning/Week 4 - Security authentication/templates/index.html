@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .nav-buttons {
+            margin-top: 30px;
+        }
+        .nav-buttons a {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4285f4;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 0 10px;
+            transition: background-color 0.3s;
+        }
+        .nav-buttons a:hover {
+            background-color: #3367d6;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        {% if user_authenticated %}
+            <h1>Welcome back, {{ user_name }}!</h1>
+            <div class="nav-buttons">
+                <a href="{{ url_for('upload') }}">📤 Upload Files</a>
+                <a href="{{ url_for('dashboard') }}">📊 View Dashboard</a>
+                <a href="{{ url_for('logout') }}">🚪 Logout</a>
+            </div>
+        {% else %}
+            <h1>Please <a href="{{ url_for('login') }}">Login</a> to continue</h1>
+        {% endif %}
+
+    </div>
+</body>
+</html>

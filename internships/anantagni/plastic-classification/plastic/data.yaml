@@ -1,0 +1,7 @@
+train: C:\Users\kando\Desktop\plastic\Dataset\train\images
+val: C:\Users\kando\Desktop\plastic\Dataset\val\images
+test: C:\Users\kando\Desktop\plastic\Dataset\test\images
+
+# number of classes
+nc: 6
+names: ['HDPE', 'LDPE', 'PETE', 'PP', 'PS', 'PVC']

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Keycloak Web App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h2">
+                <i class="bi bi-person"></i> User Profile
+            </h1>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-circle"></i> Account Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-4">
+                        <div class="mb-3">
+                            {% if user_info.picture %}
+                                <img src="{{ user_info.picture }}" alt="Profile Picture" class="rounded-circle" width="120" height="120">
+                            {% else %}
+                                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                                    <i class="bi bi-person-fill text-muted" style="font-size: 3rem;"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <h5>{{ user_info.name or user_info.preferred_username }}</h5>
+                        {% if user_info.email %}
+                        <p class="text-muted">{{ user_info.email }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <h6 class="mb-3">Personal Information</h6>
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Username:</strong></td>
+                                    <td>{{ user_info.preferred_username }}</td>
+                                </tr>
+                                {% if user_info.given_name %}
+                                <tr>
+                                    <td><strong>First Name:</strong></td>
+                                    <td>{{ user_info.given_name }}</td>
+                                </tr>
+                                {% endif %}
+                                {% if user_info.family_name %}
+                                <tr>
+                                    <td><strong>Last Name:</strong></td>
+                                    <td>{{ user_info.family_name }}</td>
+                                </tr>
+                                {% endif %}
+                                {% if user_info.email %}
+                                <tr>
+                                    <td><strong>Email Address:</strong></td>
+                                    <td>
+                                        {{ user_info.email }}
+                                        {% if user_info.email_verified %}
+                                            <span class="badge bg-success ms-2">
+                                                <i class="bi bi-check-circle"></i> Verified
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-warning ms-2">
+                                                <i class="bi bi-exclamation-triangle"></i> Not Verified
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% if user_info.phone_number %}
+                                <tr>
+                                    <td><strong>Phone Number:</strong></td>
+                                    <td>
+                                        {{ user_info.phone_number }}
+                                        {% if user_info.phone_number_verified %}
+                                            <span class="badge bg-success ms-2">Verified</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% if user_info.locale %}
+                                <tr>
+                                    <td><strong>Locale:</strong></td>
+                                    <td>{{ user_info.locale }}</td>
+                                </tr>
+                                {% endif %}
+                                {% if user_info.zoneinfo %}
+                                <tr>
+                                    <td><strong>Timezone:</strong></td>
+                                    <td>{{ user_info.zoneinfo }}</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Security -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-shield-lock"></i> Account Security
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Authentication</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-key text-primary"></i>
+                                <strong>Password Authentication</strong>
+                                <small class="d-block text-muted">Standard username/password login</small>
+                            </li>
+                            {% if user_info.identity_providers %}
+                            {% for provider in user_info.identity_providers %}
+                            <li class="mb-2">
+                                <i class="bi bi-people text-success"></i>
+                                <strong>{{ provider|title }} Login</strong>
+                                <small class="d-block text-muted">Social login enabled</small>
+                            </li>
+                            {% endfor %}
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Session Information</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-clock text-info"></i>
+                                <strong>Current Session</strong>
+                                <small class="d-block text-muted">Active and secure</small>
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-shield-check text-success"></i>
+                                <strong>Token Valid</strong>
+                                <small class="d-block text-muted">Authentication token is active</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Note:</strong> To manage advanced security settings like two-factor authentication or change your password, 
+                    please visit the Keycloak account management console.
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <a href="http://localhost:8080/realms/webapp-realm/account" 
+                       target="_blank" 
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-gear"></i> Account Settings
+                    </a>
+                    <button type="button" class="btn btn-outline-danger" onclick="confirmLogout()">
+                        <i class="bi bi-box-arrow-right"></i> Logout All Sessions
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-code-square"></i> Technical Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Identity Information</h6>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Subject ID:</strong></td>
+                                    <td><code>{{ user_info.sub }}</code></td>
+                                </tr>
+                                {% if user_info.iss %}
+                                <tr>
+                                    <td><strong>Issuer:</strong></td>
+                                    <td><code>{{ user_info.iss }}</code></td>
+                                </tr>
+                                {% endif %}
+                                {% if user_info.aud %}
+                                <tr>
+                                    <td><strong>Audience:</strong></td>
+                                    <td><code>{{ user_info.aud }}</code></td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Additional Claims</h6>
+                        <div class="bg-light p-3 rounded">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="showRawUserInfo()">
+                                <i class="bi bi-eye"></i> Show Raw User Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Raw User Info Modal -->
+<div class="modal fade" id="userInfoModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-code-square"></i> Raw User Information
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre><code id="rawUserInfo">{{ user_info | tojson(indent=2) }}</code></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showRawUserInfo() {
+    const modal = new bootstrap.Modal(document.getElementById('userInfoModal'));
+    modal.show();
+}
+
+function confirmLogout() {
+    if (confirm('Are you sure you want to logout from all sessions? This will end your current session.')) {
+        window.location.href = "{{ url_for('logout') }}";
+    }
+}
+</script>
+{% endblock %}

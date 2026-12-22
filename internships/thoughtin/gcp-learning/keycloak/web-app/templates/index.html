@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Keycloak Web App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-5">
+            <h1 class="display-4 mb-3">
+                <i class="bi bi-shield-lock text-primary"></i>
+                Welcome to Keycloak Web App
+            </h1>
+            <p class="lead text-muted">
+                A secure web application with authentication powered by Keycloak
+            </p>
+        </div>
+
+        {% if user_info %}
+        <!-- Logged in user welcome -->
+        <div class="card border-success mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-check-circle"></i> Welcome back!
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">
+                    Hello, <strong>{{ user_info.name or user_info.preferred_username }}</strong>! 
+                    You are successfully authenticated.
+                </p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                        <i class="bi bi-speedometer2"></i> Go to Dashboard
+                    </a>
+                    <a href="{{ url_for('profile') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-person"></i> View Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Not logged in -->
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Get Started</h5>
+                <p class="card-text">
+                    Sign in to access your personalized dashboard and features.
+                </p>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mb-3">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Sign In
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-person-plus"></i> Create Account
+                    </a>
+                </div>
+                
+                <div class="text-muted">
+                    <small>
+                        <i class="bi bi-info-circle"></i>
+                        You can sign in with your username/password, Google, or GitHub account.
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Features section -->
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-person-check text-primary" style="font-size: 2rem;"></i>
+                        <h5 class="card-title mt-3">Secure Authentication</h5>
+                        <p class="card-text">
+                            Multiple authentication methods including username/password and social logins.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-check text-success" style="font-size: 2rem;"></i>
+                        <h5 class="card-title mt-3">OAuth 2.0 & OpenID Connect</h5>
+                        <p class="card-text">
+                            Industry-standard protocols for secure and seamless user authentication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people text-info" style="font-size: 2rem;"></i>
+                        <h5 class="card-title mt-3">User Management</h5>
+                        <p class="card-text">
+                            Complete user registration, profile management, and account settings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social login info -->
+        {% if not user_info %}
+        <div class="alert alert-info mt-4" role="alert">
+            <h6 class="alert-heading">
+                <i class="bi bi-info-circle"></i> Social Login Setup
+            </h6>
+            <p class="mb-0">
+                To enable Google and GitHub login, make sure to configure the identity providers in your Keycloak admin console with the appropriate client IDs and secrets.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

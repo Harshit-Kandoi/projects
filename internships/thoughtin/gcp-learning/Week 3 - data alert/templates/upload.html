@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload File</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { margin-bottom: 20px; }
+    form { margin-bottom: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>📤 Upload a File</h2>
+  <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <button type="submit" class="btn">Upload</button>
+  </form>
+
+  <!-- Button to redirect to dashboard -->
+  <form action="/dashboard">
+    <button type="submit" class="btn">📊 Go to Dashboard</button>
+  </form>
+</body>
+</html>

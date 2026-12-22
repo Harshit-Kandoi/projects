@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.env
+*.env
+
+# Local folders not needed in container
+.vscode/
+.idea/
+*.log
+*.sqlite3
+*.db
+*.csv
+
+# Ignore build artifacts
+*.egg-info/
+dist/
+build/
+
+# Static files already generated
+static/pdf/

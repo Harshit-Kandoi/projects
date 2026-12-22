@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML to PDF Converter</title>
+</head>
+<body>
+  <h1>Convert HTML to PDF</h1>
+  <form action="/convert" method="POST" enctype="multipart/form-data">
+  <label>Enter URL:</label><br>
+  <input type="url" name="url" placeholder="https://example.com"><br><br>
+
+  <label>Or upload HTML file:</label><br>
+  <input type="file" name="html_file" accept=".html"><br><br>
+
+  <label>Enter desired PDF filename (without extension):</label><br>
+  <input type="text" name="filename" placeholder="my_pdf"><br><br>
+
+  <button type="submit">Convert</button>
+</form>
+</body>
+</html>

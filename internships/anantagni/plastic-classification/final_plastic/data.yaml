@@ -1,0 +1,6 @@
+train: C:\Users\kando\Desktop\final_plastic\Dataset\train\images
+val: C:\Users\kando\Desktop\final_plastic\Dataset\valid\images
+test: C:\Users\kando\Desktop\final_plastic\Dataset\test\images
+
+nc: 7
+names: ['OTHER', 'PE-HD', 'PE-LD', 'PET', 'PP', 'PS', 'PVC']

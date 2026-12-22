@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Keycloak Web App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h2">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </h1>
+            <span class="badge bg-success fs-6">
+                <i class="bi bi-check-circle"></i> Authenticated
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- User Welcome Card -->
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-circle"></i> Welcome, {{ user_info.given_name or user_info.preferred_username }}!
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    You have successfully authenticated with Keycloak. This dashboard shows your account information and available features.
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="{{ url_for('profile') }}" class="btn btn-primary">
+                        <i class="bi bi-person"></i> View Profile
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary" onclick="refreshUserData()">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-md-4">
+        <div class="card bg-light mb-4">
+            <div class="card-body text-center">
+                <i class="bi bi-clock-history text-muted" style="font-size: 2rem;"></i>
+                <h6 class="card-title mt-2">Session Status</h6>
+                <p class="card-text">
+                    <span class="badge bg-success">Active</span>
+                </p>
+                <small class="text-muted">Last login: Just now</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- User Information -->
+    <div class="col-lg-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> Account Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td><strong>Username:</strong></td>
+                            <td>{{ user_info.preferred_username }}</td>
+                        </tr>
+                        {% if user_info.name %}
+                        <tr>
+                            <td><strong>Full Name:</strong></td>
+                            <td>{{ user_info.name }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if user_info.given_name %}
+                        <tr>
+                            <td><strong>First Name:</strong></td>
+                            <td>{{ user_info.given_name }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if user_info.family_name %}
+                        <tr>
+                            <td><strong>Last Name:</strong></td>
+                            <td>{{ user_info.family_name }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if user_info.email %}
+                        <tr>
+                            <td><strong>Email:</strong></td>
+                            <td>
+                                {{ user_info.email }}
+                                {% if user_info.email_verified %}
+                                    <i class="bi bi-check-circle-fill text-success" title="Verified"></i>
+                                {% else %}
+                                    <i class="bi bi-exclamation-circle-fill text-warning" title="Not verified"></i>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if user_info.sub %}
+                        <tr>
+                            <td><strong>User ID:</strong></td>
+                            <td><code>{{ user_info.sub }}</code></td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Features -->
+    <div class="col-lg-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-grid"></i> Available Features
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-person text-primary"></i>
+                        <strong>Profile Management</strong>
+                        <small class="text-muted d-block">View and manage your account details</small>
+                    </a>
+                    <a href="/api/user" class="list-group-item list-group-item-action" target="_blank">
+                        <i class="bi bi-code-square text-success"></i>
+                        <strong>API Access</strong>
+                        <small class="text-muted d-block">Access your user data via REST API</small>
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-box-arrow-right text-danger"></i>
+                        <strong>Secure Logout</strong>
+                        <small class="text-muted d-block">End your session safely</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Session Information -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-shield-lock"></i> Session & Security Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Authentication Details</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success"></i> Authenticated via Keycloak</li>
+                            <li><i class="bi bi-key text-primary"></i> OAuth 2.0 / OpenID Connect</li>
+                            <li><i class="bi bi-shield-check text-success"></i> Token-based authentication</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Security Features</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-lock text-warning"></i> Secure session management</li>
+                            <li><i class="bi bi-arrow-clockwise text-info"></i> Automatic token refresh</li>
+                            <li><i class="bi bi-clock text-muted"></i> Session timeout protection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function refreshUserData() {
+    fetch('/api/user')
+        .then(response => response.json())
+        .then(data => {
+            console.log('User data refreshed:', data);
+            // Show success message
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show';
+            alertDiv.innerHTML = `
+                <i class="bi bi-check-circle"></i> User data refreshed successfully!
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.row'));
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 3000);
+        })
+        .catch(error => {
+            console.error('Error refreshing user data:', error);
+            // Show error message
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-danger alert-dismissible fade show';
+            alertDiv.innerHTML = `
+                <i class="bi bi-exclamation-triangle"></i> Failed to refresh user data.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.row'));
+        });
+}
+</script>
+{% endblock %}

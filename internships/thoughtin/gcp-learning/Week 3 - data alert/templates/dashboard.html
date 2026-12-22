@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+  <h2>File Metadata Dashboard</h2>
+  <table border="1" cellpadding="10">
+      <tr>
+          <th>File Name</th>
+          <th>File URL</th>
+          <th>Content Type</th>
+          <th>Bucket Name</th>
+          <th>Created Date</th>
+          <th>Created Time</th>
+      </tr>
+      {% for file in files %}
+      <tr>
+          <td>{{ file.file_name }}</td>
+          <td><a href="{{ file.file_url }}" target="_blank">View</a></td>
+          <td>{{ file.content_type }}</td>
+          <td>{{ file.bucket_name }}</td>
+          <td>{{ file.created_date }}</td>
+          <td>{{ file.created_time }}</td>
+      </tr>
+      {% endfor %}
+  </table>
+</body>
+</html>

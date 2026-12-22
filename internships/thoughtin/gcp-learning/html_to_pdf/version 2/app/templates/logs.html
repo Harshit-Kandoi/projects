@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Generation Logs</title>
+</head>
+<body>
+    <h1>PDF Log</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Filename</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Download</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table %}
+            <tr>
+                <td>{{ row.filename }}</td>
+                <td>{{ row.source_type }}</td>
+                <td>{{ row.source_input }}</td>
+                <td><a href="{{ row.download_link }}" target="_blank">Download</a></td>
+                <td>{{ row.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{{ url_for('index') }}">← Back to Upload</a>
+</body>
+</html>
